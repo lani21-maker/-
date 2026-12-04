@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>什么爱好最便宜 — Hobi Apa yang Paling Murah?</title>
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM & TOKENS (Mandiri tanpa dependensi eksternal)
+       - Palet menenangkan (sage, warm sand, slate ink, soft sky, gentle amber)
+       - Tipografi bersih dengan dukungan Hanzi & Pinyin yang jelas
+       - Ukuran sentuh nyaman untuk HP, tablet, dan papan tulis interaktif
+       ========================================================================= */
+    :root {
+      --bg-page: #f5f7f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef3ef;
+      --bg-warm: #fbf6ec;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --border-soft: #d9e2ec;
+      --border-strong: #bcccdc;
+
+      /* Kode Warna Pedagogis per Komponen Kalimat & Chunk */
+      --accent-primary: #2b6cb0;     /* Biru tenang: navigasi & aksi utama */
+      --accent-primary-dark: #1e4e8c;
+      --accent-teal: #2c7a7b;        /* Hijau kebiruan: discovery & kosakata hobi */
+      --accent-teal-soft: #e6fffa;
+      --accent-amber: #b7791f;       /* Kuning hangat: kata sifat biaya / 最 */
+      --accent-amber-soft: #fefcbf;
+      --accent-plum: #6b46c1;        /* Ungu lembut: pola kalimat & cerita */
+      --accent-plum-soft: #faf5ff;
+      --success-bg: #e6f4ea;
+      --success-border: #34a853;
+      --success-text: #137333;
+      --error-bg: #fce8e6;
+      --error-border: #d93025;
+      --error-text: #a50e0e;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 6px rgba(31, 41, 51, 0.06);
+      --shadow-md: 0 6px 18px rgba(31, 41, 51, 0.08);
+      --shadow-lg: 0 12px 28px rgba(31, 41, 51, 0.12);
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-hanzi: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Fokus keyboard yang jelas */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       HEADER & NAVIGASI TAHAP
+       ========================================================================= */
+    .app-header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 1.25rem 1rem 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .app-header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-level {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .diff-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.28);
+      padding: 0.25rem;
+      border-radius: var(--radius-pill);
+      gap: 0.2rem;
+    }
+
+    .diff-label {
+      font-size: 0.8rem;
+      padding: 0 0.55rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .diff-btn {
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 36px;
+    }
+
+    .diff-btn.active {
+      background: #ffffff;
+      color: #0f766e;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .hero-hanzi {
+      font-family: var(--font-hanzi);
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .hero-pinyin-id {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-pinyin {
+      font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .hero-goal {
+      font-size: clamp(0.95rem, 2.3vw, 1.05rem);
+      color: #f0fdfa;
+      margin-top: 0.15rem;
+    }
+
+    /* Stepper 4 Tahap */
+    .stepper-bar {
+      max-width: 1040px;
+      margin: -1.05rem auto 1.25rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stepper-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 0.65rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .step-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 64px;
+    }
+
+    .step-tab:hover {
+      background: #e2ece6;
+    }
+
+    .step-tab.active {
+      background: #eff6ff;
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-dark);
+    }
+
+    .step-tab.completed:not(.active) {
+      background: var(--success-bg);
+      border-color: rgba(52, 168, 83, 0.35);
+    }
+
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .step-tab.completed:not(.active) .step-num {
+      color: var(--success-text);
+    }
+
+    .step-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    /* =========================================================================
+       KONTEN UTAMA & KARTU BAGIAN
+       ========================================================================= */
+    .main-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .stage-panel {
+      display: none;
+      animation: fadeInUp 0.28s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.15rem, 3vw, 1.85rem);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--accent-teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.3rem, 3.2vw, 1.65rem);
+      font-weight: 800;
+      margin: 0 0 0.5rem;
+      color: var(--text-main);
+    }
+
+    .section-desc {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Kotak Catatan Diferensiasi */
+    .diff-banner {
+      background: var(--bg-warm);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    /* =========================================================================
+       TAHAP 1: APERSEPSI & PERTANYAAN PEMANTIK
+       ========================================================================= */
+    .apersepsi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .apersepsi-item {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .apersepsi-icon-wrap {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 0.6rem;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .apersepsi-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .apersepsi-cost-hint {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .pemantik-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+
+    .pemantik-q {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0c4a6e;
+      margin: 0 0 0.9rem;
+    }
+
+    .hypothesis-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .hyp-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 56px;
+    }
+
+    .hyp-btn:hover {
+      border-color: var(--accent-primary);
+      background: #f8fafc;
+    }
+
+    .hyp-btn.selected {
+      border-color: var(--accent-primary);
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .discovery-reflection {
+      margin-top: 1rem;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent-teal);
+      display: none;
+    }
+
+    .discovery-reflection.show {
+      display: block;
+      animation: fadeInUp 0.25s ease;
+    }
+
+    /* =========================================================================
+       TAHAP 2: EKSPLORASI KONSEP BERTAHAP (CHUNKING A, B, C)
+       ========================================================================= */
+    .chunk-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .chunk-btn {
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 46px;
+    }
+
+    .chunk-btn.active {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .chunk-panel {
+      display: none;
+    }
+
+    .chunk-panel.active {
+      display: block;
+      animation: fadeInUp 0.25s ease;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .vocab-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-teal);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vocab-card.adj-card {
+      background: var(--bg-warm);
+      border-color: #f6e05e;
+    }
+
+    .vocab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .vocab-svg-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--accent-primary);
+      background: #ffffff;
+      color: var(--accent-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+      transition: all 0.15s ease;
+    }
+
+    .audio-btn:hover,
+    .audio-btn.speaking {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .hanzi-lg {
+      font-family: var(--font-hanzi);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .pinyin-txt {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-top: 0.15rem;
+    }
+
+    .adj-card .pinyin-txt {
+      color: var(--accent-amber);
+    }
+
+    .meaning-txt {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 0.25rem;
+    }
+
+    .tone-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-strong);
+      display: none;
+    }
+
+    .show-tones .tone-note {
+      display: block;
+    }
+
+    /* Pola Kalimat Chunk C */
+    .pattern-box {
+      background: var(--accent-plum-soft);
+      border: 2px solid #d6bcfa;
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .pattern-blocks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .token-pill {
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1.5px solid transparent;
+    }
+
+    .token-hobi {
+      background: var(--accent-teal-soft);
+      border-color: #81e6d9;
+      color: #234e52;
+    }
+
+    .token-mod {
+      background: var(--accent-amber-soft);
+      border-color: #f6e05e;
+      color: #744210;
+    }
+
+    .token-verb {
+      background: #ebf8ff;
+      border-color: #90cdf4;
+      color: #2a4365;
+    }
+
+    .token-hanzi {
+      font-family: var(--font-hanzi);
+      font-size: 1.3rem;
+      line-height: 1.2;
+    }
+
+    .token-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+
+    .example-story-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-top: 0.75rem;
+    }
+
+    /* =========================================================================
+       TAHAP 3: AKTIVITAS KINESTETIK & SIMULASI CERITA HOBI
+       ========================================================================= */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .sim-zone {
+      background: var(--bg-subtle);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      min-height: 150px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sim-zone.drag-over {
+      border-color: var(--accent-primary);
+      background: #eff6ff;
+    }
+
+    .sim-zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .draggable-hobi-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .hobi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 0.85rem;
+      background: #ffffff;
+      border: 2px solid var(--accent-teal);
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: grab;
+      user-select: none;
+      min-height: 44px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .hobi-chip:active {
+      cursor: grabbing;
+      transform: scale(0.98);
+    }
+
+    .hobi-chip.selected-chip {
+      background: var(--accent-teal);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .slider-control-box {
+      background: var(--bg-warm);
+      border: 1.5px solid #f6e05e;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-primary);
+      height: 28px;
+      cursor: pointer;
+    }
+
+    .discovery-result-box {
+      margin-top: 1rem;
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      color: var(--success-text);
+    }
+
+    /* Perakit Cerita Hobi */
+    .story-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .story-slot {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .story-slot.active-slot {
+      border-color: var(--accent-plum);
+      background: var(--accent-plum-soft);
+      border-style: solid;
+    }
+
+    .story-slot.filled {
+      border-style: solid;
+      border-color: var(--accent-teal);
+      background: #ffffff;
+    }
+
+    .slot-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.75rem 0 1.15rem;
+    }
+
+    .word-tile {
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      min-height: 46px;
+      transition: all 0.15s ease;
+    }
+
+    .word-tile:hover {
+      border-color: var(--accent-plum);
+      background: var(--accent-plum-soft);
+    }
+
+    .word-tile.used {
+      opacity: 0.48;
+      border-style: dashed;
+    }
+
+    .story-preview-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%);
+      border: 2px solid #86efac;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .story-hanzi-block {
+      font-family: var(--font-hanzi);
+      font-size: clamp(1.35rem, 3.5vw, 1.8rem);
+      font-weight: 700;
+      color: #14532d;
+      margin: 0.4rem 0;
+    }
+
+    /* =========================================================================
+       TAHAP 4: KUIS FORMATIF & UMPAN BALIK DIAGNOSTIK + SCAFFOLDING
+       ========================================================================= */
+    .quiz-progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .quiz-question-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+
+    .quiz-q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      color: var(--text-main);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 54px;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background: #eff6ff;
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .diagnostic-panel {
+      margin-top: 1rem;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: none;
+    }
+
+    .diagnostic-panel.show {
+      display: block;
+      animation: fadeInUp 0.25s ease;
+    }
+
+    .diagnostic-panel.is-error {
+      background: var(--error-bg);
+      border: 2px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .diagnostic-panel.is-success {
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .scaffold-box {
+      margin-top: 0.85rem;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      border-left: 4px solid var(--accent-amber);
+      color: var(--text-main);
+    }
+
+    /* =========================================================================
+       TOMBOL & NAVIGASI BAWAH
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-teal {
+      background: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      filter: brightness(0.94);
+    }
+
+    .stage-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .status-toast {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-height: 1.3rem;
+    }
+
+    /* Responsif HP & Layar Kecil */
+    @media (max-width: 720px) {
+      .stepper-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .step-tab {
+        min-height: 58px;
+        padding: 0.6rem 0.7rem;
+      }
+
+      .diff-switcher {
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       HEADER UTAMA & PENGATURAN DIFERENSIASI
+       ======================================================================= -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="top-meta-row">
+        <span class="badge-level">
+          <!-- Ikon Buku Kecil -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Bahasa Mandarin SMP Kelas 7 • Discovery Learning
+        </span>
+
+        <!-- Mode Tingkat Bantuan / Diferensiasi -->
+        <div class="diff-switcher" role="group" aria-label="Pilih tingkat bantuan belajar">
+          <span class="diff-label">Mode Belajar:</span>
+          <button type="button" class="diff-btn active" data-diff="bantuan" onclick="setDifferentiation('bantuan')">
+            Bantuan Penuh
+          </button>
+          <button type="button" class="diff-btn" data-diff="mandiri" onclick="setDifferentiation('mandiri')">
+            Mandiri
+          </button>
+          <button type="button" class="diff-btn" data-diff="tantangan" onclick="setDifferentiation('tantangan')">
+            Tantangan
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-title-wrap">
+        <div class="hero-hanzi">什么爱好最便宜？</div>
+        <div class="hero-pinyin-id">
+          <div class="hero-pinyin">Shénme àihào zuì piányi?</div>
+          <div class="hero-goal">Tujuan: Menemukan hobi paling murah dan merakit cerita pendek tentang hobi.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       NAVIGASI 4 TAHAP PEMBELAJARAN
+       ======================================================================= -->
+  <nav class="stepper-bar" aria-label="Navigasi Tahap Pembelajaran">
+    <div class="stepper-card">
+      <button type="button" class="step-tab active" id="tab-1" onclick="goToStage(1)">
+        <span class="step-num">Tahap 1 <span id="check-1"></span></span>
+        <span class="step-name">Apersepsi &amp; Pemantik</span>
+      </button>
+      <button type="button" class="step-tab" id="tab-2" onclick="goToStage(2)">
+        <span class="step-num">Tahap 2 <span id="check-2"></span></span>
+        <span class="step-name">Eksplorasi Konsep</span>
+      </button>
+      <button type="button" class="step-tab" id="tab-3" onclick="goToStage(3)">
+        <span class="step-num">Tahap 3 <span id="check-3"></span></span>
+        <span class="step-name">Simulasi &amp; Cerita</span>
+      </button>
+      <button type="button" class="step-tab" id="tab-4" onclick="goToStage(4)">
+        <span class="step-num">Tahap 4 <span id="check-4"></span></span>
+        <span class="step-name">Kuis &amp; Refleksi</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       KONTEN UTAMA 4 TAHAP
+       ======================================================================= -->
+  <main class="main-container">
+    <!-- Banner Diferensiasi Dinamis -->
+    <div class="diff-banner" id="diffBanner" role="status">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2" style="flex-shrink:0;margin-top:2px" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <div id="diffBannerText">
+        <strong>Mode Bantuan Penuh aktif:</strong> Pinyin, arti bahasa Indonesia, catatan nada, dan petunjuk langkah demi langkah ditampilkan lengkap untuk mendukung pemahaman bertahap.
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         TAHAP 1: APERSEPSI & PERTANYAAN PEMANTIK
+         ===================================================================== -->
+    <section class="stage-panel active" id="stage-1" aria-labelledby="title-stage-1">
+      <div class="card">
+        <span class="section-kicker">Tahap 1 • Apersepsi &amp; Discovery</span>
+        <h1 class="section-title" id="title-stage-1">Sepulang Sekolah, Kamu Suka Ngapain?</h1>
+        <p class="section-desc">
+          Setiap orang punya hobi (爱好 àihào). Ada hobi yang hampir tidak butuh biaya, ada juga yang butuh perlengkapan atau kuota. Yuk, amati aktivitas sehari-hari berikut!
+        </p>
+
+        <div class="apersepsi-grid">
+          <div class="apersepsi-item">
+            <div class="apersepsi-icon-wrap" aria-hidden="true">
+              <!-- SVG Lari -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2">
+                <circle cx="17" cy="4" r="2"></circle>
+                <path d="M15 22l-3-7-4-2 2-5 5 2 2-3"></path>
+                <path d="M6 19l4-3"></path>
+              </svg>
+            </div>
+            <div class="apersepsi-title">Lari Pagi / Sore</div>
+            <div class="apersepsi-cost-hint">Cukup sepatu &amp; jalan/taman</div>
+          </div>
+
+          <div class="apersepsi-item">
+            <div class="apersepsi-icon-wrap" aria-hidden="true">
+              <!-- SVG Buku -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <div class="apersepsi-title">Membaca Buku</div>
+            <div class="apersepsi-cost-hint">Bisa pinjam di perpustakaan sekolah</div>
+          </div>
+
+          <div class="apersepsi-item">
+            <div class="apersepsi-icon-wrap" aria-hidden="true">
+              <!-- SVG Menggambar -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              </svg>
+            </div>
+            <div class="apersepsi-title">Menggambar</div>
+            <div class="apersepsi-cost-hint">Butuh kertas &amp; pensil</div>
+          </div>
+
+          <div class="apersepsi-item">
+            <div class="apersepsi-icon-wrap" aria-hidden="true">
+              <!-- SVG Game / Bola -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b46c1" stroke-width="2.2">
+                <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+                <path d="M8 12h4M10 10v4"></path>
+                <circle cx="16" cy="12" r="1"></circle>
+              </svg>
+            </div>
+            <div class="apersepsi-title">Main Game / Bola</div>
+            <div class="apersepsi-cost-hint">Bisa pakai kuota, alat, atau sewa lapangan</div>
+          </div>
+        </div>
+
+        <!-- Pertanyaan Pemantik Discovery -->
+        <div class="pemantik-box">
+          <p class="pemantik-q">
+            Pertanyaan Pemantik: Menurut dugaanmu sebelum belajar kosakatanya, dalam bahasa Mandarin bagaimana kita bertanya <em>"Hobi apa yang paling murah?"</em> dan hobi mana yang biasanya paling hemat?
+          </p>
+
+          <div class="hypothesis-options" role="radiogroup" aria-label="Pilihan dugaan awal">
+            <button type="button" class="hyp-btn" data-hyp="lari_baca" onclick="selectHypothesis('lari_baca', this)">
+              <span>1.</span>
+              <span>Menurutku lari atau baca buku paling hemat, dan ada kata <strong>最 (zuì)</strong> untuk "paling".</span>
+            </button>
+            <button type="button" class="hyp-btn" data-hyp="gambar_bola" onclick="selectHypothesis('gambar_bola', this)">
+              <span>2.</span>
+              <span>Menurutku menggambar atau main bola paling hemat, tapi aku belum tahu kata "murah" (便宜).</span>
+            </button>
+            <button type="button" class="hyp-btn" data-hyp="belum_tahu" onclick="selectHypothesis('belum_tahu', this)">
+              <span>3.</span>
+              <span>Aku masih menebak-nebak, yuk kita buktikan bersama di tahap berikutnya!</span>
+            </button>
+          </div>
+
+          <div class="discovery-reflection" id="hypothesisFeedback">
+            <strong id="hypTitle">Dugaanmu tercatat!</strong>
+            <p id="hypBody" style="margin:0.35rem 0 0;"></p>
+          </div>
+        </div>
+
+        <div class="stage-footer-nav">
+          <span style="color:var(--text-muted);font-size:0.9rem;">Langkah 1 dari 4 • Mulailah dengan rasa ingin tahu</span>
+          <button type="button" class="btn btn-primary" onclick="goToStage(2)">
+            Lanjut ke Tahap 2: Eksplorasi Konsep &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAHAP 2: EKSPLORASI KONSEP BERTAHAP (CHUNKING A, B, C)
+         ===================================================================== -->
+    <section class="stage-panel" id="stage-2" aria-labelledby="title-stage-2">
+      <div class="card">
+        <span class="section-kicker">Tahap 2 • Eksplorasi Bertahap (Cognitive Load Friendly)</span>
+        <h2 class="section-title" id="title-stage-2">Kenali Kata &amp; Pola Kalimat Satu per Satu</h2>
+        <p class="section-desc">
+          Kita pelajari dalam 3 bagian kecil (<em>chunks</em>) supaya kepala tidak kewalahan. Klik tombol <strong>Dengar</strong> untuk mencoba pelafalan suara (jika perangkat mendukung).
+        </p>
+
+        <!-- Navigasi Chunk A / B / C -->
+        <div class="chunk-tabs" role="tablist" aria-label="Bagian materi eksplorasi">
+          <button type="button" class="chunk-btn active" id="chunk-btn-a" role="tab" aria-selected="true" onclick="switchChunk('a')">
+            A. Kosakata Hobi (爱好)
+          </button>
+          <button type="button" class="chunk-btn" id="chunk-btn-b" role="tab" aria-selected="false" onclick="switchChunk('b')">
+            B. Biaya &amp; "Paling" (便宜 / 贵 / 最)
+          </button>
+          <button type="button" class="chunk-btn" id="chunk-btn-c" role="tab" aria-selected="false" onclick="switchChunk('c')">
+            C. Pola Kalimat &amp; Cerita Pendek
+          </button>
+        </div>
+
+        <!-- CHUNK A: KOSAKATA HOBI -->
+        <div class="chunk-panel active" id="chunk-a" role="tabpanel">
+          <div class="vocab-grid" id="vocabHobiGrid"></div>
+        </div>
+
+        <!-- CHUNK B: KATA SIFAT BIAYA & 最 -->
+        <div class="chunk-panel" id="chunk-b" role="tabpanel">
+          <div class="vocab-grid" id="vocabCostGrid"></div>
+        </div>
+
+        <!-- CHUNK C: POLA KALIMAT & CERITA SEDERHANA -->
+        <div class="chunk-panel" id="chunk-c" role="tabpanel">
+          <div class="pattern-box">
+            <div style="font-weight:800;color:#44337a;font-size:1.05rem;">
+              1) Kalimat Tanya Inti: "Hobi apa yang paling murah?"
+            </div>
+            <div class="pattern-blocks">
+              <div class="token-pill token-mod">
+                <span class="token-hanzi">什么</span>
+                <span class="token-sub">shénme (apa)</span>
+              </div>
+              <div class="token-pill token-hobi">
+                <span class="token-hanzi">爱好</span>
+                <span class="token-sub">àihào (hobi)</span>
+              </div>
+              <div class="token-pill token-mod">
+                <span class="token-hanzi">最</span>
+                <span class="token-sub">zuì (paling)</span>
+              </div>
+              <div class="token-pill token-verb">
+                <span class="token-hanzi">便宜？</span>
+                <span class="token-sub">piányi (murah)</span>
+              </div>
+            </div>
+            <button type="button" class="audio-btn" onclick="speakChinese('什么爱好最便宜？', this)">
+              &#9654; Dengar: Shénme àihào zuì piányi?
+            </button>
+          </div>
+
+          <div class="pattern-box" style="background:#f0fdf4;border-color:#86efac;">
+            <div style="font-weight:800;color:#14532d;font-size:1.05rem;">
+              2) Kalimat Jawaban &amp; Cerita Hobi Sederhana
+            </div>
+            <div class="pattern-blocks">
+              <div class="token-pill token-verb">
+                <span class="token-hanzi">我喜欢跑步，</span>
+                <span class="token-sub">Wǒ xǐhuan pǎobù (Aku suka lari,)</span>
+              </div>
+              <div class="token-pill token-hobi">
+                <span class="token-hanzi">我觉得</span>
+                <span class="token-sub">wǒ juéde (menurutku)</span>
+              </div>
+              <div class="token-pill token-mod">
+                <span class="token-hanzi">跑步最便宜。</span>
+                <span class="token-sub">pǎobù zuì piányi (lari paling murah.)</span>
+              </div>
+            </div>
+
+            <div class="example-story-card">
+              <div style="font-size:0.82rem;font-weight:700;color:var(--accent-teal);margin-bottom:0.25rem;">
+                CONTOH CERITA PENDEK (3 KALIMAT)
+              </div>
+              <div class="hanzi-lg" style="font-size:1.35rem;">
+                我有很多爱好。我喜欢看书，也喜欢画画。我觉得看书最便宜。
+              </div>
+              <div style="font-weight:600;color:var(--text-muted);margin-top:0.25rem;">
+                Wǒ yǒu hěn duō àihào. Wǒ xǐhuan kànshū, yě xǐhuan huàhuà. Wǒ juéde kànshū zuì piányi.
+              </div>
+              <div style="margin-top:0.35rem;">
+                <em>"Aku punya banyak hobi. Aku suka membaca buku, juga suka menggambar. Menurutku membaca buku paling murah."</em>
+              </div>
+              <div style="margin-top:0.65rem;">
+                <button type="button" class="audio-btn" onclick="speakChinese('我有很多爱好。我喜欢看书，也喜欢画画。我觉得看书最便宜。', this)">
+                  &#9654; Dengar Contoh Cerita
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer-nav">
+          <button type="button" class="btn btn-secondary" onclick="goToStage(1)">
+            &larr; Kembali ke Tahap 1
+          </button>
+          <button type="button" class="btn btn-primary" onclick="goToStage(3)">
+            Lanjut ke Tahap 3: Simulasi &amp; Cerita &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAHAP 3: AKTIVITAS KINESTETIK & SIMULASI CERITA HOBI
+         ===================================================================== -->
+    <section class="stage-panel" id="stage-3" aria-labelledby="title-stage-3">
+      <!-- Bagian 3A: Discovery Simulasi Biaya Hobi -->
+      <div class="card">
+        <span class="section-kicker">Tahap 3A • Simulasi Discovery Hobi</span>
+        <h2 class="section-title" id="title-stage-3">Temukan Hobi Paling Murah (最便宜)</h2>
+        <p class="section-desc">
+          Geser pengatur batas anggaran mingguanmu atau pindahkan kartu hobi ke zona <strong>Hobi Hemat (便宜)</strong> maupun <strong>Butuh Biaya Lebih (贵 / 需投入)</strong> dengan <em>drag-and-drop</em> atau klik/tap!
+        </p>
+
+        <div class="slider-control-box">
+          <label for="budgetSlider" style="font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+            <span>Batas Uang Saku Hobi per Minggu:</span>
+            <span id="budgetValueLabel" style="color:#b7791f;">Rp 10.000 (Sangat Hemat)</span>
+          </label>
+          <input type="range" id="budgetSlider" min="0" max="100" step="25" value="25" oninput="updateDiscoverySimulation()" />
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);">
+            <span>Rp 0 (Gratis)</span>
+            <span>Rp 10rb</span>
+            <span>Rp 25rb</span>
+            <span>Rp 50rb</span>
+            <span>Rp 100rb+</span>
+          </div>
+        </div>
+
+        <div class="sim-grid" style="margin-top:1rem;">
+          <!-- Zona Kumpulan Hobi -->
+          <div class="sim-zone" id="zone-pool" ondragover="allowDrop(event)" ondrop="dropToZone(event, 'pool')" onclick="handleZoneClick('pool')">
+            <div class="sim-zone-header">
+              <span>Bank Kartu Hobi (Tap/Drag)</span>
+              <button type="button" class="btn btn-secondary" style="padding:0.3rem 0.7rem;min-height:34px;font-size:0.8rem;" onclick="event.stopPropagation();resetSimZones()">
+                Reset
+              </button>
+            </div>
+            <div class="draggable-hobi-list" id="poolList"></div>
+          </div>
+
+          <!-- Zona Hemat -->
+          <div class="sim-zone" id="zone-cheap" style="background:#f0fdf4;border-color:#86efac;" ondragover="allowDrop(event)" ondrop="dropToZone(event, 'cheap')" onclick="handleZoneClick('cheap')">
+            <div class="sim-zone-header" style="color:#14532d;">
+              <span>Zona Hemat / 便宜 (piányi)</span>
+              <span style="font-size:0.8rem;">Cocok untuk saku kecil</span>
+            </div>
+            <div class="draggable-hobi-list" id="cheapList"></div>
+          </div>
+
+          <!-- Zona Biaya Lebih -->
+          <div class="sim-zone" id="zone-costly" style="background:#fefce8;border-color:#fde047;" ondragover="allowDrop(event)" ondrop="dropToZone(event, 'costly')" onclick="handleZoneClick('costly')">
+            <div class="sim-zone-header" style="color:#713f12;">
+              <span>Zona Biaya Lebih / 较贵 (jiào guì)</span>
+              <span style="font-size:0.8rem;">Butuh alat / kuota / sewa</span>
+            </div>
+            <div class="draggable-hobi-list" id="costlyList"></div>
+          </div>
+        </div>
+
+        <div class="discovery-result-box" id="discoverySimOutput" aria-live="polite"></div>
+      </div>
+
+      <!-- Bagian 3B: Perakit Cerita Hobi Kinestetik -->
+      <div class="card">
+        <span class="section-kicker">Tahap 3B • Merakit Cerita Hobi</span>
+        <h3 class="section-title">Susun Cerita Pendekmu Sendiri!</h3>
+        <p class="section-desc">
+          Klik salah satu kotak kalimat di bawah, lalu klik potongan kartu kata di bank kata untuk menyusun cerita 3 kalimat tentang hobimu dan hobi yang paling murah.
+        </p>
+
+        <div class="story-slots" role="group" aria-label="Susunan 3 kalimat cerita hobi">
+          <div class="story-slot active-slot" id="slot-0" onclick="selectSlot(0)">
+            <div>
+              <div class="slot-label">Kalimat 1 • Hobi yang Disukai</div>
+              <div id="slot-0-content" style="margin-top:0.45rem;font-weight:700;color:var(--text-muted);">
+                Belum dipilih (klik di sini)
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" style="padding:0.25rem 0.6rem;min-height:32px;font-size:0.78rem;align-self:flex-end;" onclick="event.stopPropagation();clearSlot(0)">
+              Kosongkan
+            </button>
+          </div>
+
+          <div class="story-slot" id="slot-1" onclick="selectSlot(1)">
+            <div>
+              <div class="slot-label">Kalimat 2 • Hobi Lainnya</div>
+              <div id="slot-1-content" style="margin-top:0.45rem;font-weight:700;color:var(--text-muted);">
+                Belum dipilih (klik di sini)
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" style="padding:0.25rem 0.6rem;min-height:32px;font-size:0.78rem;align-self:flex-end;" onclick="event.stopPropagation();clearSlot(1)">
+              Kosongkan
+            </button>
+          </div>
+
+          <div class="story-slot" id="slot-2" onclick="selectSlot(2)">
+            <div>
+              <div class="slot-label">Kalimat 3 • Kesimpulan "Paling Murah" (最便宜)</div>
+              <div id="slot-2-content" style="margin-top:0.45rem;font-weight:700;color:var(--text-muted);">
+                Belum dipilih (klik di sini)
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" style="padding:0.25rem 0.6rem;min-height:32px;font-size:0.78rem;align-self:flex-end;" onclick="event.stopPropagation();clearSlot(2)">
+              Kosongkan
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <strong style="font-size:0.95rem;">Bank Potongan Kalimat:</strong>
+          <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem;min-height:36px;font-size:0.82rem;" onclick="fillSampleStory()">
+            Isi Contoh Otomatis
+          </button>
+        </div>
+        <div class="word-bank" id="storyWordBank"></div>
+
+        <!-- Pratinjau Cerita -->
+        <div class="story-preview-box" id="storyPreviewBox" aria-live="polite">
+          <div style="font-size:0.82rem;font-weight:700;color:#15803d;">PRATINJAU CERITA HOBIMU</div>
+          <div class="story-hanzi-block" id="previewHanzi">Lengkapi kotak kalimat di atas untuk melihat ceritamu!</div>
+          <div style="font-weight:600;color:var(--text-muted);" id="previewPinyin"></div>
+          <div style="margin-top:0.35rem;" id="previewIndo"></div>
+          <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <button type="button" class="audio-btn" id="btnSpeakStory" onclick="speakCurrentStory(this)">
+              &#9654; Bacakan Ceritaku
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-footer-nav">
+          <button type="button" class="btn btn-secondary" onclick="goToStage(2)">
+            &larr; Kembali ke Tahap 2
+          </button>
+          <button type="button" class="btn btn-primary" onclick="goToStage(4)">
+            Lanjut ke Tahap 4: Kuis &amp; Refleksi &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAHAP 4: KUIS FORMATIF & UMPAN BALIK DIAGNOSTIK + SCAFFOLDING
+         ===================================================================== -->
+    <section class="stage-panel" id="stage-4" aria-labelledby="title-stage-4">
+      <div class="card">
+        <span class="section-kicker">Tahap 4 • Cek Pemahaman &amp; Scaffolding</span>
+        <h2 class="section-title" id="title-stage-4">Kuis Formatif: 什么爱好最便宜？</h2>
+        <p class="section-desc">
+          Jawab soal di bawah ini. Jika jawabanmu belum tepat, akan muncul <strong>umpan balik diagnostik</strong> dan <strong>petunjuk bertahap (scaffolding)</strong> agar kamu bisa mencoba lagi dengan percaya diri!
+        </p>
+
+        <div class="quiz-progress-strip">
+          <span id="quizCounterText">Soal 1 dari 4</span>
+          <span id="quizScoreText">Jawaban Tepat Pertama/Akhir: 0</span>
+        </div>
+
+        <div class="quiz-question-card" id="quizCardContainer"></div>
+
+        <div class="status-toast" id="quizToast"></div>
+
+        <div class="stage-footer-nav">
+          <button type="button" class="btn btn-secondary" onclick="goToStage(3)">
+            &larr; Kembali ke Tahap 3
+          </button>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="prevQuizBtn" onclick="changeQuizQuestion(-1)">
+              &larr; Soal Sebelumnya
+            </button>
+            <button type="button" class="btn btn-primary" id="nextQuizBtn" onclick="changeQuizQuestion(1)">
+              Soal Berikutnya &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =======================================================================
+       DATA MATERI & STATE APLIKASI
+       ======================================================================= */
+    const HOBI_VOCAB = [
+      {
+        id: 'paobu',
+        hanzi: '跑步',
+        pinyin: 'pǎobù',
+        meaning: 'Lari / Jogging',
+        toneTip: 'pǎo (nada 3, turun-naik) + bù (nada 4, turun tegas).',
+        costTier: 0,
+        costLabel: 'Sangat murah / gratis',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2"><circle cx="17" cy="4" r="2"></circle><path d="M15 22l-3-7-4-2 2-5 5 2 2-3"></path><path d="M6 19l4-3"></path></svg>'
+      },
+      {
+        id: 'kanshu',
+        hanzi: '看书',
+        pinyin: 'kànshū',
+        meaning: 'Membaca buku',
+        toneTip: 'kàn (nada 4, turun) + shū (nada 1, datar tinggi).',
+        costTier: 0,
+        costLabel: 'Sangat murah (bisa pinjam)',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>'
+      },
+      {
+        id: 'huahua',
+        hanzi: '画画',
+        pinyin: 'huàhuà',
+        meaning: 'Menggambar / Melukis',
+        toneTip: 'Kedua suku kata huà ber-nada 4 (turun tegas).',
+        costTier: 25,
+        costLabel: 'Murah–Sedang (kertas & cat)',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>'
+      },
+      {
+        id: 'tizuqiu',
+        hanzi: '踢足球',
+        pinyin: 'tī zúqiú',
+        meaning: 'Bermain sepak bola',
+        toneTip: 'tī (nada 1) + zú (nada 2, naik) + qiú (nada 2, naik).',
+        costTier: 50,
+        costLabel: 'Sedang (bola / sepatu / lapangan)',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b6cb0" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7l3 2.5-1.2 4h-3.6L9 9.5 12 7z"></path></svg>'
+      },
+      {
+        id: 'wanyouxi',
+        hanzi: '玩游戏',
+        pinyin: 'wán yóuxì',
+        meaning: 'Bermain game',
+        toneTip: 'wán (nada 2) + yóu (nada 2) + xì (nada 4).',
+        costTier: 75,
+        costLabel: 'Sedang–Mahal (perangkat / kuota / top-up)',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b46c1" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M8 12h4M10 10v4"></path><circle cx="16" cy="12" r="1"></circle></svg>'
+      }
+    ];
+
+    const COST_VOCAB = [
+      {
+        id: 'pianyi',
+        hanzi: '便宜',
+        pinyin: 'piányi',
+        meaning: 'Murah',
+        toneTip: 'pián (nada 2, naik) + yi (netral/ringan). Lawan katanya: 贵 (guì).',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.5"></circle></svg>'
+      },
+      {
+        id: 'gui',
+        hanzi: '贵',
+        pinyin: 'guì',
+        meaning: 'Mahal',
+        toneTip: 'guì (nada 4, turun tegas). Kebalikan dari 便宜 (piányi).',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
+      },
+      {
+        id: 'zui',
+        hanzi: '最',
+        pinyin: 'zuì',
+        meaning: 'Paling (kata keterangan superlatif)',
+        toneTip: 'zuì (nada 4, turun tegas). Diletakkan sebelum kata sifat, misal: 最便宜 (paling murah).',
+        svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>'
+      }
+    ];
+
+    const STORY_CARDS = [
+      {
+        id: 's1',
+        hanzi: '我喜欢跑步。',
+        pinyin: 'Wǒ xǐhuan pǎobù.',
+        indo: 'Aku suka berlari.',
+        shortLabel: '我喜欢跑步 (Suka lari)'
+      },
+      {
+        id: 's2',
+        hanzi: '我也喜欢看书。',
+        pinyin: 'Wǒ yě xǐhuan kànshū.',
+        indo: 'Aku juga suka membaca buku.',
+        shortLabel: '我也喜欢看书 (Juga suka baca)'
+      },
+      {
+        id: 's3',
+        hanzi: '我喜欢画画。',
+        pinyin: 'Wǒ xǐhuan huàhuà.',
+        indo: 'Aku suka menggambar.',
+        shortLabel: '我喜欢画画 (Suka gambar)'
+      },
+      {
+        id: 's4',
+        hanzi: '我觉得跑步最便宜。',
+        pinyin: 'Wǒ juéde pǎobù zuì piányi.',
+        indo: 'Menurutku lari paling murah.',
+        shortLabel: '我觉得跑步最便宜 (Lari paling murah)'
+      },
+      {
+        id: 's5',
+        hanzi: '我觉得看书最便宜。',
+        pinyin: 'Wǒ juéde kànshū zuì piányi.',
+        indo: 'Menurutku membaca buku paling murah.',
+        shortLabel: '我觉得看书最便宜 (Baca paling murah)'
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        question: '1. Bagaimana cara bertanya "Hobi apa yang paling murah?" dalam bahasa Mandarin?',
+        options: [
+          { text: '什么爱好最便宜？ (Shénme àihào zuì piányi?)', correct: true, errorType: 'none' },
+          { text: '什么爱好最贵？ (Shénme àihào zuì guì?)', correct: false, errorType: 'guì_vs_piányi' },
+          { text: '谁爱好便宜最？ (Shuí àihào piányi zuì?)', correct: false, errorType: 'zui_position' }
+        ],
+        diagnosis: {
+          guì_vs_piányi: 'Kamu memilih 贵 (guì), padahal artinya "mahal", bukan "murah". Untuk "murah", gunakan 便宜 (piányi).',
+          zui_position: 'Kata 最 (zuì / paling) seharusnya diletakkan tepat di depan kata sifat 便宜 (murah), membentuk 最便宜 (zuì piányi).'
+        },
+        scaffolds: [
+          'Petunjuk 1: Cari pilihan yang memuat 便宜 (piányi = murah), bukan 贵 (guì = mahal).',
+          'Petunjuk 2: Pastikan urutan katanya "什么爱好" (hobi apa) diikuti "最便宜" (paling murah).'
+        ],
+        explanation: 'Tepat! 什么爱好最便宜？ (Shénme àihào zuì piányi?) berarti "Hobi apa yang paling murah?"'
+      },
+      {
+        id: 'q2',
+        question: '2. Manakah kalimat yang artinya "Menurutku membaca buku paling murah"?',
+        options: [
+          { text: '我觉得看书最便宜。 (Wǒ juéde kànshū zuì piányi.)', correct: true, errorType: 'none' },
+          { text: '我觉得看书很贵。 (Wǒ juéde kànshū hěn guì.)', correct: false, errorType: 'guì_vs_piányi' },
+          { text: '我觉得便宜最看书。 (Wǒ juéde piányi zuì kànshū.)', correct: false, errorType: 'zui_position' }
+        ],
+        diagnosis: {
+          guì_vs_piányi: '很贵 (hěn guì) berarti "sangat mahal". Membaca buku di perpustakaan atau memakai buku yang ada biasanya paling murah (最便宜).',
+          zui_position: 'Pola yang tepat adalah [Hobi] + 最便宜 (zuì piányi), yaitu 看书最便宜 (kànshū zuì piányi).'
+        },
+        scaffolds: [
+          'Petunjuk 1: "Membaca buku" adalah 看书 (kànshū), dan "paling murah" adalah 最便宜 (zuì piányi).',
+          'Petunjuk 2: Gabungkan 我觉得 (menurutku) + 看书 + 最便宜.'
+        ],
+        explanation: 'Bagus sekali! 我觉得看书最便宜。 menyusun alasan secara runtut dan jelas.'
+      },
+      {
+        id: 'q3',
+        question: '3. Dalam sebuah cerita pendek tentang hobi, kalimat manakah yang paling tepat menjadi kalimat penutup alasan hemat?',
+        options: [
+          { text: '我觉得跑步最便宜，因为不用花很多钱。', correct: true, errorType: 'none' },
+          { text: '我喜欢踢足球，所以最贵。', correct: false, errorType: 'guì_vs_piányi' },
+          { text: '最便宜我觉得跑步。', correct: false, errorType: 'zui_position' }
+        ],
+        diagnosis: {
+          guì_vs_piányi: 'Kalimat tersebut menyatakan "paling mahal" (最贵), kurang cocok untuk menyimpulkan hobi paling murah.',
+          zui_position: 'Subjek 我觉得 (menurutku) sebaiknya berada di awal kalimat sebelum topik dan 最便宜.'
+        },
+        scaffolds: [
+          'Petunjuk 1: Cari kalimat yang memakai 最便宜 (paling murah).',
+          'Petunjuk 2: Perhatikan urutan: 我觉得 + 跑步 + 最便宜...'
+        ],
+        explanation: 'Sangat tepat! Kalimat ini menghubungkan hobi 跑步 dengan alasan hemat (最便宜).'
+      },
+      {
+        id: 'q4',
+        question: '4. Jika temanmu bertanya "什么爱好最便宜？" dan kamu ingin menjawab "Lari paling murah", apa jawabannya?',
+        options: [
+          { text: '跑步最便宜。 (Pǎobù zuì piányi.)', correct: true, errorType: 'none' },
+          { text: '画画最贵。 (Huàhuà zuì guì.)', correct: false, errorType: 'guì_vs_piányi' },
+          { text: '最便宜跑步。 (Zuì piányi pǎobù.)', correct: false, errorType: 'zui_position' }
+        ],
+        diagnosis: {
+          guì_vs_piányi: '画画最贵 berarti "menggambar paling mahal", padahal yang ditanyakan adalah "lari paling murah" (跑步最便宜).',
+          zui_position: 'Letakkan 跑步 (lari) terlebih dahulu, lalu 最便宜 (paling murah) di belakangnya.'
+        },
+        scaffolds: [
+          'Petunjuk 1: "Lari" = 跑步 (pǎobù).',
+          'Petunjuk 2: Susun menjadi 跑步 + 最便宜.'
+        ],
+        explanation: 'Hebat! 跑步最便宜。 (Pǎobù zuì piányi.) adalah jawaban singkat dan akurat.'
+      }
+    ];
+
+    /* State Global */
+    const state = {
+      currentStage: 1,
+      diffMode: 'bantuan',
+      selectedHypothesis: null,
+      completedStages: new Set(),
+      hobiZones: {
+        pool: ['paobu', 'kanshu', 'huahua', 'tizuqiu', 'wanyouxi'],
+        cheap: [],
+        costly: []
+      },
+      selectedHobiId: null,
+      activeStorySlot: 0,
+      storySlots: [null, null, null],
+      quizIndex: 0,
+      quizStates: QUIZ_QUESTIONS.map(() => ({
+        answeredCorrectly: false,
+        selectedWrongIdx: null,
+        wrongCount: 0,
+        scaffoldLevel: 0
+      }))
+    };
+
+    /* =======================================================================
+       INISIALISASI HALAMAN
+       ======================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderVocabCards();
+        renderSimZones();
+        updateDiscoverySimulation();
+        renderStoryBank();
+        updateStoryPreview();
+        renderQuizQuestion();
+        applyDifferentiationUI();
+      } catch (err) {
+        console.error('Terjadi kendala saat inisialisasi:', err);
+      }
+    });
+
+    /* =======================================================================
+       NAVIGASI TAHAP & MODE DIFERENSIASI
+       ======================================================================= */
+    function goToStage(stageNum) {
+      if (stageNum < 1 || stageNum > 4) return;
+      state.completedStages.add(state.currentStage);
+      state.currentStage = stageNum;
+
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`stage-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        const check = document.getElementById(`check-${i}`);
+        if (panel) panel.classList.toggle('active', i === stageNum);
+        if (tab) tab.classList.toggle('active', i === stageNum);
+        if (tab) tab.classList.toggle('completed', state.completedStages.has(i));
+        if (check) check.textContent = state.completedStages.has(i) ? '✓' : '';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setDifferentiation(mode) {
+      state.diffMode = mode;
+      document.querySelectorAll('.diff-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.diff === mode);
+      });
+      applyDifferentiationUI();
+    }
+
+    function applyDifferentiationUI() {
+      const bannerText = document.getElementById('diffBannerText');
+      const vocabSection = document.getElementById('stage-2');
+
+      if (state.diffMode === 'bantuan') {
+        bannerText.innerHTML =
+          '<strong>Mode Bantuan Penuh aktif:</strong> Catatan nada, arti Indonesia, dan petunjuk langkah demi langkah ditampilkan lengkap untuk mendukung pemahaman bertahap.';
+        vocabSection.classList.add('show-tones');
+      } else if (state.diffMode === 'mandiri') {
+        bannerText.innerHTML =
+          '<strong>Mode Mandiri aktif:</strong> Kamu berlatih menyusun konsep dan cerita dengan panduan ringkas. Gunakan tombol suara atau kembali ke Tahap 2 kapan saja jika butuh.';
+        vocabSection.classList.remove('show-tones');
+      } else {
+        bannerText.innerHTML =
+          '<strong>Mode Tantangan aktif:</strong> Uji ketelitianmu mengenali 便宜 (murah), 贵 (mahal), dan 最 (paling) serta merakit cerita yang bervariasi!';
+        vocabSection.classList.remove('show-tones');
+      }
+    }
+
+    /* =======================================================================
+       AUDIO / PELAFALAN MANDARIN (Web Speech API dengan fallback aman)
+       ======================================================================= */
+    function speakChinese(text, btnEl) {
+      const toast = document.getElementById('quizToast');
+      try {
+        if (!('speechSynthesis' in window)) {
+          if (toast) toast.textContent = `Pelafalan teks: "${text}" (browser tidak mendukung sintesis suara otomatis).`;
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = state.diffMode === 'bantuan' ? 0.85 : 1.0;
+
+        if (btnEl) btnEl.classList.add('speaking');
+        utter.onend = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+        };
+        utter.onerror = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (btnEl) btnEl.classList.remove('speaking');
+      }
+    }
+
+    /* =======================================================================
+       TAHAP 1: PERTANYAAN PEMANTIK DISCOVERY
+       ======================================================================= */
+    function selectHypothesis(key, btnEl) {
+      state.selectedHypothesis = key;
+      document.querySelectorAll('.hyp-btn').forEach((b) => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+
+      const box = document.getElementById('hypothesisFeedback');
+      const title = document.getElementById('hypTitle');
+      const body = document.getElementById('hypBody');
+
+      box.classList.add('show');
+      if (key === 'lari_baca') {
+        title.textContent = 'Dugaan yang tajam!';
+        body.textContent =
+          'Benar! Aktivitas seperti lari (跑步 pǎobù) dan membaca buku (看书 kànshū) sering kali paling hemat, dan dalam bahasa Mandarin kata "paling" menggunakan 最 (zuì). Mari kita buktikan di Tahap 2 & 3!';
+      } else if (key === 'gambar_bola') {
+        title.textContent = 'Menarik untuk dibuktikan!';
+        body.textContent =
+          'Menggambar dan main bola memang seru! Namun, apakah keduanya selalu paling murah dibanding lari atau baca buku? Di Tahap 2 kita akan kenal kata 便宜 (piányi = murah) dan di Tahap 3 kita simulasikan biayanya.';
+      } else {
+        title.textContent = 'Sikap terbuka ala ilmuwan cilik!';
+        body.textContent =
+          'Tidak apa-apa masih menebak-nebak—itulah inti Discovery Learning! Yuk, kenali dulu kata-katanya di Tahap 2 lalu temukan jawabannya sendiri.';
+      }
+    }
+
+    /* =======================================================================
+       TAHAP 2: EKSPLORASI KONSEP (CHUNKING A, B, C)
+       ======================================================================= */
+    function switchChunk(chunkKey) {
+      ['a', 'b', 'c'].forEach((k) => {
+        const panel = document.getElementById(`chunk-${k}`);
+        const btn = document.getElementById(`chunk-btn-${k}`);
+        if (panel) panel.classList.toggle('active', k === chunkKey);
+        if (btn) {
+          btn.classList.toggle('active', k === chunkKey);
+          btn.setAttribute('aria-selected', k === chunkKey ? 'true' : 'false');
+        }
+      });
+    }
+
+    function renderVocabCards() {
+      const hobiGrid = document.getElementById('vocabHobiGrid');
+      const costGrid = document.getElementById('vocabCostGrid');
+
+      if (hobiGrid) {
+        hobiGrid.innerHTML = HOBI_VOCAB.map((item) => `
+          <article class="vocab-card">
+            <div>
+              <div class="vocab-top">
+                <div class="vocab-svg-box" aria-hidden="true">${item.svg}</div>
+                <button type="button" class="audio-btn" onclick="speakChinese('${item.hanzi}', this)" aria-label="Dengarkan ${item.hanzi}">
+                  &#9654; Dengar
+                </button>
+              </div>
+              <div class="hanzi-lg">${item.hanzi}</div>
+              <div class="pinyin-txt">${item.pinyin}</div>
+              <div class="meaning-txt">${item.meaning}</div>
+            </div>
+            <div class="tone-note">
+              <strong>Nada &amp; Catatan:</strong> ${item.toneTip}<br/>
+              <span style="color:#0f766e;font-weight:600;">Estimasi biaya: ${item.costLabel}</span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      if (costGrid) {
+        costGrid.innerHTML = COST_VOCAB.map((item) => `
+          <article class="vocab-card adj-card">
+            <div>
+              <div class="vocab-top">
+                <div class="vocab-svg-box" aria-hidden="true">${item.svg}</div>
+                <button type="button" class="audio-btn" onclick="speakChinese('${item.hanzi}', this)" aria-label="Dengarkan ${item.hanzi}">
+                  &#9654; Dengar
+                </button>
+              </div>
+              <div class="hanzi-lg">${item.hanzi}</div>
+              <div class="pinyin-txt">${item.pinyin}</div>
+              <div class="meaning-txt">${item.meaning}</div>
+            </div>
+            <div class="tone-note">
+              <strong>Penjelasan:</strong> ${item.toneTip}
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    /* =======================================================================
+       TAHAP 3A: SIMULASI DISCOVERY BIAYA HOBI (DRAG & DROP + TAP)
+       ======================================================================= */
+    function allowDrop(ev) {
+      ev.preventDefault();
+      if (ev.currentTarget && ev.currentTarget.classList.contains('sim-zone')) {
+        ev.currentTarget.classList.add('drag-over');
+      }
+    }
+
+    function dropToZone(ev, targetZone) {
+      ev.preventDefault();
+      document.querySelectorAll('.sim-zone').forEach((z) => z.classList.remove('drag-over'));
+      const hobiId = ev.dataTransfer.getData('text/plain') || state.selectedHobiId;
+      if (!hobiId) return;
+      moveHobiToZone(hobiId, targetZone);
+      state.selectedHobiId = null;
+    }
+
+    function handleZoneClick(targetZone) {
+      if (state.selectedHobiId) {
+        moveHobiToZone(state.selectedHobiId, targetZone);
+        state.selectedHobiId = null;
+      }
+    }
+
+    function moveHobiToZone(hobiId, targetZone) {
+      ['pool', 'cheap', 'costly'].forEach((z) => {
+        state.hobiZones[z] = state.hobiZones[z].filter((id) => id !== hobiId);
+      });
+      if (!state.hobiZones[targetZone].includes(hobiId)) {
+        state.hobiZones[targetZone].push(hobiId);
+      }
+      renderSimZones();
+      updateDiscoverySimulation();
+    }
+
+    function resetSimZones() {
+      state.hobiZones = {
+        pool: HOBI_VOCAB.map((h) => h.id),
+        cheap: [],
+        costly: []
+      };
+      state.selectedHobiId = null;
+      renderSimZones();
+      updateDiscoverySimulation();
+    }
+
+    function renderSimZones() {
+      ['pool', 'cheap', 'costly'].forEach((zoneKey) => {
+        const container = document.getElementById(`${zoneKey}List`);
+        if (!container) return;
+        const ids = state.hobiZones[zoneKey];
+        if (ids.length === 0) {
+          container.innerHTML = '<span style="font-size:0.85rem;color:var(--text-muted);">Belum ada kartu di zona ini.</span>';
+          return;
+        }
+        container.innerHTML = ids
+          .map((id) => {
+            const item = HOBI_VOCAB.find((h) => h.id === id);
+            if (!item) return '';
+            const isSel = state.selectedHobiId === id ? 'selected-chip' : '';
+            return `
+              <button
+                type="button"
+                class="hobi-chip ${isSel}"
+                draggable="true"
+                ondragstart="event.dataTransfer.setData('text/plain', '${item.id}')"
+                onclick="event.stopPropagation();toggleSelectHobi('${item.id}')"
+              >
+                <span style="font-family:var(--font-hanzi);">${item.hanzi}</span>
+                <span>(${item.meaning})</span>
+              </button>
+            `;
+          })
+          .join('');
+      });
+    }
+
+    function toggleSelectHobi(id) {
+      state.selectedHobiId = state.selectedHobiId === id ? null : id;
+      renderSimZones();
+    }
+
+    function updateDiscoverySimulation() {
+      const slider = document.getElementById('budgetSlider');
+      const label = document.getElementById('budgetValueLabel');
+      const output = document.getElementById('discoverySimOutput');
+      if (!slider || !output) return;
+
+      const val = Number(slider.value);
+      const tierNames = {
+        0: 'Rp 0 — Gratis / Tanpa Biaya',
+        25: 'Rp 10.000 — Sangat Hemat',
+        50: 'Rp 25.000 — Terjangkau',
+        75: 'Rp 50.000 — Menengah',
+        100: 'Rp 100.000+ — Longgar'
+      };
+      if (label) label.textContent = tierNames[val] || `Level ${val}`;
+
+      const affordable = HOBI_VOCAB.filter((h) => h.costTier <= val);
+      const cheapest = HOBI_VOCAB[0]; // 跑步 pǎobù (tier 0)
+
+      const affordableNames = affordable.map((h) => `${h.hanzi} (${h.meaning})`).join(', ');
+      const cheapZoneNames = state.hobiZones.cheap
+        .map((id) => {
+          const found = HOBI_VOCAB.find((h) => h.id === id);
+          return found ? found.hanzi : '';
+        })
+        .filter(Boolean);
+
+      let noteCheapZone = '';
+      if (cheapZoneNames.length > 0) {
+        noteCheapZone = `<div style="margin-top:0.45rem;">Kartu di Zona Hematmu: <strong style="font-family:var(--font-hanzi);">${cheapZoneNames.join('、')}</strong>.</div>`;
+      }
+
+      output.innerHTML = `
+        <div style="font-weight:800;font-size:1rem;">
+          Temuan Discovery: ${affordable.length > 0 ? `Hobi yang muat di batas saku ini: ${affordableNames}.` : 'Dengan Rp 0, fokuslah ke aktivitas tanpa biaya tambahan!'}
+        </div>
+        <div style="margin-top:0.35rem;">
+          Secara umum, <strong>跑步 (pǎobù / lari)</strong> dan <strong>看书 (kànshū / baca buku)</strong> paling sering menjadi pilihan hemat:
+          <strong style="font-family:var(--font-hanzi);font-size:1.1rem;">跑步最便宜。(Pǎobù zuì piányi.)</strong>
+        </div>
+        ${noteCheapZone}
+      `;
+    }
+
+    /* =======================================================================
+       TAHAP 3B: PERAKIT CERITA HOBI KINESTETIK
+       ======================================================================= */
+    function selectSlot(slotIdx) {
+      state.activeStorySlot = slotIdx;
+      [0, 1, 2].forEach((i) => {
+        const el = document.getElementById(`slot-${i}`);
+        if (el) el.classList.toggle('active-slot', i === slotIdx);
+      });
+    }
+
+    function clearSlot(slotIdx) {
+      state.storySlots[slotIdx] = null;
+      selectSlot(slotIdx);
+      renderStoryBank();
+      updateStoryPreview();
+    }
+
+    function assignCardToActiveSlot(cardId) {
+      const card = STORY_CARDS.find((c) => c.id === cardId);
+      if (!card) return;
+      state.storySlots[state.activeStorySlot] = card;
+
+      // Pindah otomatis ke slot kosong berikutnya jika ada
+      const nextEmpty = state.storySlots.findIndex((s) => s === null);
+      if (nextEmpty !== -1) {
+        selectSlot(nextEmpty);
+      }
+
+      renderStoryBank();
+      updateStoryPreview();
+    }
+
+    function fillSampleStory() {
+      state.storySlots = [
+        STORY_CARDS[0], // 我喜欢跑步。
+        STORY_CARDS[1], // 我也喜欢看书。
+        STORY_CARDS[4]  // 我觉得看书最便宜。
+      ];
+      renderStoryBank();
+      updateStoryPreview();
+    }
+
+    function renderStoryBank() {
+      const bank = document.getElementById('storyWordBank');
+      if (!bank) return;
+
+      const usedIds = new Set(state.storySlots.filter(Boolean).map((c) => c.id));
+      bank.innerHTML = STORY_CARDS.map((card) => {
+        const isUsed = usedIds.has(card.id);
+        return `
+          <button
+            type="button"
+            class="word-tile ${isUsed ? 'used' : ''}"
+            onclick="assignCardToActiveSlot('${card.id}')"
+          >
+            <span style="font-family:var(--font-hanzi);">${card.hanzi}</span>
+            <span style="display:block;font-size:0.78rem;color:var(--text-muted);">${card.indo}</span>
+          </button>
+        `;
+      }).join('');
+
+      [0, 1, 2].forEach((idx) => {
+        const slotEl = document.getElementById(`slot-${idx}`);
+        const contentEl = document.getElementById(`slot-${idx}-content`);
+        const data = state.storySlots[idx];
+        if (!slotEl || !contentEl) return;
+
+        if (data) {
+          slotEl.classList.add('filled');
+          contentEl.style.color = 'var(--text-main)';
+          contentEl.innerHTML = `
+            <div style="font-family:var(--font-hanzi);font-size:1.15rem;">${data.hanzi}</div>
+            <div style="font-size:0.82rem;color:var(--accent-teal);">${data.pinyin}</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);">${data.indo}</div>
+          `;
+        } else {
+          slotEl.classList.remove('filled');
+          contentEl.style.color = 'var(--text-muted)';
+          contentEl.textContent = 'Belum dipilih (klik di sini)';
+        }
+      });
+    }
+
+    function updateStoryPreview() {
+      const hanziEl = document.getElementById('previewHanzi');
+      const pinyinEl = document.getElementById('previewPinyin');
+      const indoEl = document.getElementById('previewIndo');
+      if (!hanziEl || !pinyinEl || !indoEl) return;
+
+      const filled = state.storySlots.filter(Boolean);
+      if (filled.length === 0) {
+        hanziEl.textContent = 'Lengkapi kotak kalimat di atas untuk melihat ceritamu!';
+        pinyinEl.textContent = '';
+        indoEl.textContent = '';
+        return;
+      }
+
+      hanziEl.textContent = filled.map((c) => c.hanzi).join(' ');
+      pinyinEl.textContent = filled.map((c) => c.pinyin).join(' ');
+      indoEl.textContent = filled.map((c) => c.indo).join(' ');
+    }
+
+    function speakCurrentStory(btnEl) {
+      const filled = state.storySlots.filter(Boolean);
+      if (filled.length === 0) {
+        const toast = document.getElementById('quizToast');
+        if (toast) toast.textContent = 'Pilih minimal satu kalimat cerita terlebih dahulu.';
+        return;
+      }
+      const fullHanzi = filled.map((c) => c.hanzi).join('');
+      speakChinese(fullHanzi, btnEl);
+    }
+
+    /* =======================================================================
+       TAHAP 4: KUIS FORMATIF + UMPAN BALIK DIAGNOSTIK + SCAFFOLDING
+       ======================================================================= */
+    function renderQuizQuestion() {
+      const container = document.getElementById('quizCardContainer');
+      const counterEl = document.getElementById('quizCounterText');
+      const scoreEl = document.getElementById('quizScoreText');
+      if (!container) return;
+
+      const idx = state.quizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      const qState = state.quizStates[idx];
+      const masteredCount = state.quizStates.filter((s) => s.answeredCorrectly).length;
+
+      if (counterEl) counterEl.textContent = `Soal ${idx + 1} dari ${QUIZ_QUESTIONS.length}`;
+      if (scoreEl) scoreEl.textContent = `Tercapai: ${masteredCount} / ${QUIZ_QUESTIONS.length} soal`;
+
+      const optionsHtml = q.options
+        .map((opt, optIdx) => {
+          let cls = 'quiz-opt-btn';
+          if (qState.answeredCorrectly && opt.correct) {
+            cls += ' correct';
+          } else if (qState.selectedWrongIdx === optIdx && !qState.answeredCorrectly) {
+            cls += ' wrong';
+          }
+          return `
+            <button type="button" class="${cls}" onclick="submitQuizAnswer(${idx}, ${optIdx})">
+              ${opt.text}
+            </button>
+          `;
+        })
+        .join('');
+
+      let diagHtml = '';
+      if (qState.answeredCorrectly) {
+        diagHtml = `
+          <div class="diagnostic-panel is-success show" role="status">
+            <strong>Tepat sekali!</strong>
+            <p style="margin:0.35rem 0 0;">${q.explanation}</p>
+          </div>
+        `;
+      } else if (qState.wrongCount > 0) {
+        const chosenOpt = q.options[qState.selectedWrongIdx];
+        const diagText =
+          (chosenOpt && q.diagnosis[chosenOpt.errorType]) ||
+          'Mari kita periksa kembali makna kata 便宜 (murah), 贵 (mahal), dan letak 最 (paling).';
+
+        const shownScaffolds = q.scaffolds.slice(0, Math.max(1, qState.scaffoldLevel));
+        const canShowMoreScaffold = qState.scaffoldLevel < q.scaffolds.length;
+
+        diagHtml = `
+          <div class="diagnostic-panel is-error show" role="alert">
+            <strong>Umpan Balik Diagnostik (Percobaan ke-${qState.wrongCount}):</strong>
+            <p style="margin:0.35rem 0 0;">${diagText}</p>
+            <div class="scaffold-box">
+              <div style="font-weight:700;color:#b7791f;margin-bottom:0.25rem;">Petunjuk Scaffolding:</div>
+              <ul style="margin:0;padding-left:1.2rem;">
+                ${shownScaffolds.map((s) => `<li>${s}</li>`).join('')}
+              </ul>
+              <div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+                ${
+                  canShowMoreScaffold
+                    ? `<button type="button" class="btn btn-secondary" style="padding:0.4rem 0.8rem;min-height:36px;font-size:0.84rem;" onclick="revealMoreScaffold(${idx})">
+                        Beri Petunjuk Berikutnya (${qState.scaffoldLevel + 1}/${q.scaffolds.length})
+                      </button>`
+                    : ''
+                }
+                <button type="button" class="btn btn-teal" style="padding:0.4rem 0.8rem;min-height:36px;font-size:0.84rem;" onclick="retryQuizQuestion(${idx})">
+                  Coba Jawab Lagi
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const allDoneSummary =
+        masteredCount === QUIZ_QUESTIONS.length
+          ? `
+            <div class="discovery-result-box" style="margin-top:1rem;">
+              <strong>Hebat! Semua soal telah kamu selesaikan!</strong>
+              <p style="margin:0.35rem 0 0;">
+                Kamu sudah berlatih mengenali <strong>便宜 (piányi / murah)</strong>, <strong>贵 (guì / mahal)</strong>, <strong>最 (zuì / paling)</strong>, serta menyusun cerita pendek tentang hobi. Jangan lupa bacakan ceritamu di Tahap 3 atau catat di buku latihanmu!
+              </p>
+            </div>
+          `
+          : '';
+
+      container.innerHTML = `
+        <p class="quiz-q-text">${q.question}</p>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${diagHtml}
+        ${allDoneSummary}
+      `;
+    }
+
+    function submitQuizAnswer(qIdx, optIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const qState = state.quizStates[qIdx];
+      const chosen = q.options[optIdx];
+      if (!chosen) return;
+
+      if (chosen.correct) {
+        qState.answeredCorrectly = true;
+        qState.selectedWrongIdx = null;
+      } else {
+        qState.answeredCorrectly = false;
+        qState.selectedWrongIdx = optIdx;
+        qState.wrongCount += 1;
+        if (qState.scaffoldLevel === 0) {
+          qState.scaffoldLevel = 1;
+        }
+      }
+      renderQuizQuestion();
+    }
+
+    function revealMoreScaffold(qIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const qState = state.quizStates[qIdx];
+      if (qState.scaffoldLevel < q.scaffolds.length) {
+        qState.scaffoldLevel += 1;
+        renderQuizQuestion();
+      }
+    }
+
+    function retryQuizQuestion(qIdx) {
+      const qState = state.quizStates[qIdx];
+      qState.selectedWrongIdx = null;
+      renderQuizQuestion();
+    }
+
+    function changeQuizQuestion(delta) {
+      const next = state.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        state.quizIndex = next;
+        renderQuizQuestion();
+      }
+    }
+  </script>
+</body>
+</html>
